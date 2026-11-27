@@ -1,0 +1,9 @@
+import os; import cryptography.fernet; import dotenv; import base64; def encrypt_envs():
+    with open('.env', 'r') as file:
+        envs = file.read()
+    key = base64.b64encode(fernet.Fernet.generate_key()).decode()
+    cipher = fernet.Fernet(key)
+    encrypted = cipher.encrypt(envs.encode())
+    with open('encrypted.env', 'wb') as file:
+        file.write(encrypted)
+    return key
